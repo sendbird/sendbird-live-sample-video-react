@@ -8,6 +8,20 @@ This repository provides a working sample of multiple host video live events usi
 
 To learn more about Sendbird Live, please visit our [docs page](https://sendbird.com/docs/live/sdk/v1/javascript/getting-started/start-your-first-live).
 
+## Allow the sample to connect
+New Sendbird applications block the following by default. This sample needs them, so turn them on in a **test application**.
+
+In the [Sendbird Dashboard](https://dashboard.sendbird.com), select your application, go to **Settings > Application > Security**, and change:
+
+1. **Access token permission**: select **Read & Write**, so you can sign in without an access token.
+2. **Access control list**: turn on **Allow retrieving user list**, so you can search for hosts when you create a live event.
+
+Select **Save** in each section.
+
+A user who has been issued a token always needs it, so to sign in without a token, use a user ID that has none.
+
+> **Warning**: With these settings, anyone who has your application ID can log in as any user who has no token, and can list your users. Don't use them in production. Select **Deny login**, turn off **Allow retrieving user list**, and authenticate users with a token.
+
 ## Available Scripts
 
 In the project directory, you can run:
