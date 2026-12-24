@@ -37,12 +37,30 @@ export default function EventHostTextInput({
       setMessage('The number of users allowed has exceeded.');
     } else {
       setError(false);
-      setMessage('If the ACL attributes are turned on, you can access user list information from the SDK.');
+      setMessage('Enter the user IDs of the hosts.');
     }
     // `maxHostLength` is a mount-constant prop (no caller overrides its default), so re-validating
     // only when the selection changes is intentional.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedUserIds]);
+
+  const addUserIds = (userIds: string[]) => {
+    const addedUserIds = userIds
+      .map((userId: string) => userId.trim())
+      .filter((userId: string, index: number, trimmed: string[]) =>
+        userId.length > 0
+        && !selectedUserIds.includes(userId)
+        && trimmed.indexOf(userId) === index);
+
+    if (addedUserIds.length > 0) {
+      const newlySelectedUserIds = [
+        ...selectedUserIds,
+        ...addedUserIds,
+      ];
+      setSelectedUserIds(newlySelectedUserIds);
+      onUpdateHost(newlySelectedUserIds);
+    }
+  };
 
   return <div className='event-host-form'>
     <div className='input'>
@@ -71,19 +89,12 @@ export default function EventHostTextInput({
             const userIds = inputValue.split(',');
             setTypedText(userIds.pop() ?? '');
 
-            const addedUserIds = userIds.filter((userId: string, index: number) =>
-              userId.length > 0
-              && !selectedUserIds.includes(userId)
-              && userIds.indexOf(userId) === index);
-
-            if (addedUserIds.length > 0) {
-              const newlySelectedUserIds = [
-                ...selectedUserIds,
-                ...addedUserIds,
-              ];
-              setSelectedUserIds(newlySelectedUserIds);
-              onUpdateHost(newlySelectedUserIds);
-            }
+            addUserIds(userIds);
+          }}
+          onBlur={() => {
+            // Adds the last user ID, which has no comma after it.
+            addUserIds([typedText]);
+            setTypedText('');
           }}
           />
       </div>

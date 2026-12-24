@@ -10,6 +10,7 @@ interface sendbirdLiveProps {
   nickname?: string;
   accessToken?: string;
   signOut: () => void;
+  onSignInFailed?: () => void;
   customApiHost?: string;
   customWebSocketHost?: string;
   children?: React.ReactNode;

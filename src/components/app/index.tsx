@@ -16,8 +16,9 @@ interface AppProps {
   userId: string;
   appId: string;
   nickname?: string;
-  accessToken?: string;
+  accessToken: string;
   signOut: () => void;
+  onSignInFailed?: () => void;
   customApiHost?: string;
   customWebSocketHost?: string;
   theme?: Record<string, string>;
@@ -36,6 +37,7 @@ export default function App(props: AppProps) {
     nickname,
     accessToken,
     signOut,
+    onSignInFailed,
     customApiHost,
     customWebSocketHost,
     theme,
@@ -113,6 +115,7 @@ export default function App(props: AppProps) {
       nickname={nickname}
       accessToken={accessToken}
       signOut={signOut}
+      onSignInFailed={onSignInFailed}
       customApiHost={customApiHost}
       customWebSocketHost={customWebSocketHost}
       theme={theme}

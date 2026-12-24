@@ -9,6 +9,7 @@ interface SendbirdLiveInternalProps {
   appId: string;
   accessToken?: string;
   signOut: () => void;
+  onSignInFailed?: () => void;
   customApiHost?: string;
   customWebSocketHost?: string;
   children?: React.ReactNode;
@@ -25,6 +26,7 @@ export default function SendbirdLiveInternal(props: SendbirdLiveInternalProps) {
     appId,
     accessToken,
     signOut,
+    onSignInFailed,
     customApiHost,
     customWebSocketHost,
     children,
@@ -41,18 +43,30 @@ export default function SendbirdLiveInternal(props: SendbirdLiveInternalProps) {
   const globalStore = useSendbirdStateContext();
   const sdk = globalStore?.stores?.sdkStore?.sdk;
   const sdkInit = globalStore?.stores?.sdkStore?.initialized;
+  const sdkError = globalStore?.stores?.sdkStore?.error;
+
+  useEffect(() => {
+    // Goes back to the sign-in form when UIKit can't connect, for example because the access token is wrong.
+    if (sdkError) onSignInFailed?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sdkError]);
 
   useEffect(() => {
     // init
     const doInit = async () => {
       if (!sdkInit) return;
 
-      await init({
-        userId,
-        appId,
-        accessToken,
-        chatInstance: sdk,
-      });
+      try {
+        await init({
+          userId,
+          appId,
+          accessToken,
+          chatInstance: sdk,
+        });
+      } catch {
+        onSignInFailed?.();
+        return;
+      }
 
       setPubSub(new PubSub());
 
