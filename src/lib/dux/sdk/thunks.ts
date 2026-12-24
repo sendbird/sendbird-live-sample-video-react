@@ -21,5 +21,6 @@ export const init = async ({
     await SendbirdLive.authenticate(userId, accessToken);
   } catch (e) {
     console.error(e);
+    throw e;
   }
 }

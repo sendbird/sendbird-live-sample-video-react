@@ -25,7 +25,8 @@ export const DEFAULT_MAX_HOST_LENGTH = 10;
 
 export default function CreateEventView({
   showUserIdsForHostSelectionView = true,
-  disableAcl = false,
+  // `true`: enter host user IDs. `false`: search the user list, which your application must allow the SDK to retrieve.
+  disableAcl = true,
   renderCustomEventHostView = EventHostView,
   onClose = () => {},
 }: CreateEventViewProps): ReactElement {

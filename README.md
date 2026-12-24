@@ -8,30 +8,27 @@ This repository provides a working sample of multiple host video live events usi
 
 To learn more about Sendbird Live, please visit our [docs page](https://sendbird.com/docs/live/sdk/v1/javascript/getting-started/start-your-first-live).
 
-## Allow the sample to connect
-For security, new Sendbird applications turn off two things by default: logging in without an access token, and retrieving the user list. This sample needs the user list, and needs the first one only if you sign in without a token. Turn them on only in a **test application**.
-
-In the [Sendbird Dashboard](https://dashboard.sendbird.com), select your application, go to **Settings > Application > Security**, and change:
-
-1. **Access token permission**: select **Read & Write**, so you can sign in without an access token. You don't need this if you enter an access token.
-2. **Access control list**: turn on **Allow retrieving user list**, so you can search for hosts when you create a live event.
-
-Select **Save** in each section.
-
-Or use the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x). In `sendbird setup`, select your **test application** and save it as the default, because the next commands change that application. If you sign in with an access token, skip the `auth-policy` command.
+## Create test users and access tokens
+The sample logs in with a user ID and an access token. Use the [Sendbird CLI](https://tools.docs.sendbird.com/readme/quickstart) 0.7.0 or later, which requires Node.js 22.23.4+ (22.x) or 24.22.1+ (24.x), to create two test users with an access token. In `sendbird setup`, select the application you use for this sample and save it as the default.
 
 ```bash
 npm install -g @sendbird/cli@latest
 sendbird setup
-sendbird app auth-policy set --guest-user-policy 0 --yes
-sendbird app sdk-acl set --allow-user-list-from-sdk true --yes
+sendbird chat user create --user-id sample-user-1 --nickname "Sample User 1" --profile-url "" --issue-access-token true --secret-output ~/sample-user-1.json --yes
+sendbird chat user create --user-id sample-user-2 --nickname "Sample User 2" --profile-url "" --issue-access-token true --secret-output ~/sample-user-2.json --yes
 ```
 
-To turn them off again, run the last two commands with `--guest-user-policy 2` and `--allow-user-list-from-sdk false`.
+Each command saves the user to a new file in your home directory. Open the file, and use the `access_token` value to log in.
 
-A user who has been issued a token always needs it, so to sign in without a token, use a user ID that has none.
+To get a token for an existing user, run the following command. It replaces the user's current token. The output file must not exist yet, so use a new file name each time.
 
-> **Warning**: With these settings, anyone who has your application ID can log in as any user who has no token, and can list your users. Don't use them in production. Select **Deny login**, turn off **Allow retrieving user list**, and authenticate users with a token.
+```bash
+sendbird chat user token issue --id USER_ID --secret-output ~/USER_ID-token.json --yes
+```
+
+To add another host when you create a live event, enter the host's user ID.
+
+The sample keeps the access token only in memory, so enter it again each time you reload the page. Don't put an access token in source code, `.env` files, or URLs.
 
 ## Available Scripts
 
